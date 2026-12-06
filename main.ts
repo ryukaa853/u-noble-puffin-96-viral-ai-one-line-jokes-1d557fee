@@ -27,6 +27,15 @@ function validateLine(line: string): void {
   if (line !== line.trim()) {
     throw new Error("entry line must not have leading or trailing space");
   }
+  // On brief: this is a joke an AI can tell, so the line must name AI,
+  // and a one-liner lands as one statement: it must end with a full
+  // stop, not trail off into a question or a second setup.
+  if (!line.includes("AI")) {
+    throw new Error("entry line must name AI");
+  }
+  if (!line.endsWith(".")) {
+    throw new Error("entry line must end with a full stop");
+  }
 }
 
 validateLine(LINE);
